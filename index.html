@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cozy Stitch | Handmade Crochet Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --primary-soft: #f5f3ff;
+      --accent: #f472b6;
+      --accent-soft: #fdf2f8;
+      --bg: #faf5ff;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #ede9fe;
+      --shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.08), 0 8px 10px -6px rgba(139, 92, 246, 0.04);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #ddd6fe;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: #ede9fe;
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 40px auto 20px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #db2777;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: #1e1b4b;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Category Filter */
+    .filters {
+      max-width: 1200px;
+      margin: 20px auto 30px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -8px rgba(139, 92, 246, 0.14);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 250px;
+      background: #f3e8ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Cart Sidebar */
+    .cart-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .cart-items {
+      padding: 20px;
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: 12px;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ede9fe;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: white;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: #faf5ff;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Checkout & Feedback Modals / Sections */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      padding: 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    }
+
+    .order-summary-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Feedback Section */
+    .feedback-section {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px 24px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .feedback-section h2 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #1e1b4b;
+    }
+
+    .feedback-section p {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: white;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span>🧶</span> The Cozy Stitch
+      </a>
+      <div class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#feedback">Reviews</a>
+        <button class="cart-btn" onclick="openCart()">
+          <span>🛒 Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="hero-badge">✨ 100% Handcrafted With Love</span>
+    <h1>Adorable Woolen Creations & Custom Crochet</h1>
+    <p>From cozy floral blankets to aesthetic pouches and macrame purses. Every single stitch is handmade to order.</p>
+  </section>
+
+  <!-- Category Filter Buttons -->
+  <div class="filters" id="shop">
+    <button class="filter-btn active" onclick="filterCatalog('all', this)">All Items</button>
+    <button class="filter-btn" onclick="filterCatalog('bags', this)">Bags & Purses</button>
+    <button class="filter-btn" onclick="filterCatalog('decor', this)">Room Decor</button>
+    <button class="filter-btn" onclick="filterCatalog('accessories', this)">Accessories</button>
+  </div>
+
+  <!-- Product Catalog Grid -->
+  <main class="catalog" id="productGrid"></main>
+
+  <!-- Feedback Section -->
+  <section class="feedback-section" id="feedback">
+    <h2>Share Your Love & Feedback</h2>
+    <p>Ordered something special? Tell us what you loved or request custom color palettes!</p>
+
+    <!-- Formspree Feedback Form -->
+    <!-- REPLACE 'your_feedback_form_id' with your Formspree ID -->
+    <form action="https://formspree.io/f/your_feedback_form_id" method="POST">
+      <div class="form-group">
+        <label for="fb-name">Your Name</label>
+        <input type="text" id="fb-name" name="name" placeholder="e.g. Aditi Sharma" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fb-rating">Rating</label>
+        <select id="fb-rating" name="rating">
+          <option value="5 Stars - Absolutely Loved It! ⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ 5 Stars - In love with it!</option>
+          <option value="4 Stars - Super Cute ⭐⭐⭐⭐">⭐⭐⭐⭐ 4 Stars - Super Cute</option>
+          <option value="3 Stars - Nice ⭐⭐⭐">⭐⭐⭐ 3 Stars - Nice</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fb-message">Your Review or Custom Request</label>
+        <textarea id="fb-message" name="message" rows="4" placeholder="How did the stitches feel? Any custom colors you'd like to see?" required></textarea>
+      </div>
+
+      <button type="submit" class="checkout-btn">Send Feedback 💌</button>
+    </form>
+  </section>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 class="brand-font">Your Shopping Basket</h3>
+      <button class="close-cart" onclick="closeCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cartTotalPrice">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="openCheckoutModal()">Proceed to Order 🌸</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Order Modal (Formspree) -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+      <h2 style="margin-bottom: 6px;">Complete Your Order</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+        Fill in your delivery details. Your order request will be sent directly to our email.
+      </p>
+
+      <div class="order-summary-box">
+        <strong>Cart Summary:</strong>
+        <div id="checkoutItemsSummary" style="margin-top: 6px; color: #4b5563;"></div>
+        <div style="margin-top: 8px; font-weight: 700; color: var(--primary);" id="checkoutTotalSummary"></div>
+      </div>
+
+      <!-- Formspree Order Form -->
+      <!-- REPLACE 'your_order_form_id' with your Formspree ID -->
+      <form action="https://formspree.io/f/your_order_form_id" method="POST" id="orderForm">
+        <!-- Hidden inputs sent with the order -->
+        <input type="hidden" name="Order_Summary" id="hiddenOrderDetails" />
+        <input type="hidden" name="Total_Amount" id="hiddenTotalAmount" />
+
+        <div class="form-group">
+          <label for="cust-name">Full Name *</label>
+          <input type="text" id="cust-name" name="Customer_Name" placeholder="e.g. Srushti N." required />
+        </div>
+
+        <div class="form-group">
+          <label for="cust-phone">WhatsApp / Phone Number *</label>
+          <input type="tel" id="cust-phone" name="Phone_Number" placeholder="e.g. 9876543210" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cust-address">Delivery Address (Hostel / Home) *</label>
+          <textarea id="cust-address" name="Shipping_Address" rows="3" placeholder="Room/Hostel no, Street, City, Pincode" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="cust-notes">Customization Notes (Optional)</label>
+          <input type="text" id="cust-notes" name="Custom_Color_Notes" placeholder="e.g., Lavender shade preferred, gift packaging" />
+        </div>
+
+        <button type="submit" class="checkout-btn">Confirm & Send Order 📦</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 The Cozy Stitch • Handmade with yarn, love, and patience 🌸</p>
+  </footer>
+
+  <script>
+    /* =======================================================
+       1. PRODUCT CATALOG DATA
+       - Replace the 'image' path with your photo file name!
+       - Put your photos into an 'images' folder in GitHub repo.
+       ======================================================= */
+    const products = [
+      {
+        id: 1,
+        name: "Floral Bouquet Crochet Blanket",
+        price: 1899,
+        category: "decor",
+        image: "images/bouquet-blanket.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80",
+        description: "Intricately crocheted multi-colored floral patches, ultra soft & warm."
+      },
+      {
+        id: 2,
+        name: "Lavender Macrame Crossbody Purse",
+        price: 899,
+        category: "bags",
+        image: "images/purple-purse.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
+        description: "Handcrafted macrame & crochet bag with sturdy wooden handles and strap."
+      },
+      {
+        id: 3,
+        name: "Panda Motif Earphone Pouch",
+        price: 299,
+        category: "accessories",
+        image: "images/panda-pouch.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80",
+        description: "Compact zipper pouch to protect wired earphones, AirPods, and keys."
+      },
+      {
+        id: 4,
+        name: "Wall-Hanging Plant Pot Holder",
+        price: 499,
+        category: "decor",
+        image: "images/plant-holder.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?auto=format&fit=crop&w=600&q=80",
+        description: "Boho-chic yarn sling for indoor succulents and earthen pots."
+      },
+      {
+        id: 5,
+        name: "Pastel Pink Crochet Tote Bag",
+        price: 999,
+        category: "bags",
+        image: "images/pink-bag.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
+        description: "Spacious everyday shoulder tote, lined with reinforced cotton weave."
+      },
+      {
+        id: 6,
+        name: "Floral Woolen Door Curtain",
+        price: 1499,
+        category: "decor",
+        image: "images/door-curtain.jpg", // <-- Put your photo here
+        fallback: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80",
+        description: "Cascading colorful woolen flower garland strands for door arches."
+      }
+    ];
+
+    let cart = [];
+
+    // Render Product Cards
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+
+      const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='${p.fallback}'" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.description}</p>
+            <div class="card-footer">
+              <span class="price">₹${p.price}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter Buttons
+    function filterCatalog(category, btnElement) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderProducts(category);
+    }
+
+    // Cart Management
+    function addToCart(productId) {
+      const item = products.find(p => p.id === productId);
+      const existing = cart.find(ci => ci.id === productId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(ci => ci.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(ci => ci.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const listEl = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalPrice");
+
+      const totalItems = cart.reduce((acc, curr) => acc + curr.qty, 0);
+      const totalPrice = cart.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
+
+      countEl.textContent = totalItems;
+      totalEl.textContent = `₹${totalPrice}`;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="empty-cart-msg">Your basket is empty 🌸<br>Add some handmade goodness!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" class="cart-item-img" onerror="this.onerror=null; this.src='${item.fallback}'" />
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">₹${item.price} × ${item.qty}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="font-size:0.9rem; font-weight:600; min-width:18px; text-align:center;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Drawer Toggles
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("cartOverlay").style.display = "block";
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("cartOverlay").style.display = "none";
+    }
+
+    // Order Checkout Modal
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        alert("Your cart is empty! Add an item before checking out.");
+        return;
+      }
+      closeCart();
+
+      const summaryText = cart.map(i => `${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("\n");
+      const totalPrice = cart.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
+
+      document.getElementById("checkoutItemsSummary").innerHTML = cart.map(i => `<div>• ${i.name} × ${i.qty} (₹${i.price * i.qty})</div>`).join("");
+      document.getElementById("checkoutTotalSummary").textContent = `Total Payable: ₹${totalPrice}`;
+
+      // Populate Formspree hidden fields
+      document.getElementById("hiddenOrderDetails").value = summaryText;
+      document.getElementById("hiddenTotalAmount").value = `₹${totalPrice}`;
+
+      document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").style.display = "none";
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body>
+</html>
