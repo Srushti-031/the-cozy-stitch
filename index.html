@@ -44,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -59,7 +59,7 @@
     }
 
     .logo {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
@@ -199,7 +199,7 @@
 
     .card-img-wrap {
       width: 100%;
-      height: 250px;
+      height: 260px;
       background: #f3e8ff;
       position: relative;
       overflow: hidden;
@@ -224,7 +224,7 @@
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: #111827;
       margin-bottom: 6px;
@@ -247,7 +247,7 @@
     }
 
     .price {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--primary);
     }
@@ -256,7 +256,7 @@
       background: var(--primary);
       color: white;
       border: none;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 12px;
       font-weight: 600;
       font-size: 0.88rem;
@@ -517,7 +517,7 @@
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- Navigation Bar -->
   <header>
     <div class="nav-container">
       <a href="#" class="logo">
@@ -541,7 +541,7 @@
     <p>Hand-knitted with pure love and patience. Custom colors and orders delivered directly to your doorstep.</p>
   </section>
 
-  <!-- Catalog Category Filters -->
+  <!-- Filter Buttons -->
   <div class="filters" id="shop">
     <button class="filter-btn active" onclick="filterCatalog('all', this)">All Items</button>
     <button class="filter-btn" onclick="filterCatalog('bags', this)">Bags & Purses</button>
@@ -552,13 +552,14 @@
   <!-- Product Catalog -->
   <main class="catalog" id="productGrid"></main>
 
-  <!-- Feedback / Reviews Form -->
+  <!-- Customer Feedback Section (Connected to Formspree) -->
   <section class="feedback-section" id="feedback">
     <h2>Customer Reviews & Custom Requests</h2>
     <p>Have thoughts on our crafts or want to request custom pastel palettes? Leave a note below!</p>
 
-    <!-- Paste your Formspree Feedback Endpoint below -->
-    <form action="https://formspree.io/f/YOUR_FEEDBACK_FORMSPREE_ID" method="POST">
+    <form action="https://formspree.io/f/xoedzlyd" method="POST">
+      <input type="hidden" name="_subject" value="New Customer Review / Feedback - The Cozy Stitch" />
+
       <div class="form-group">
         <label for="fb-name">Your Name</label>
         <input type="text" id="fb-name" name="Customer_Name" placeholder="e.g. Ananya Rao" required />
@@ -582,7 +583,7 @@
     </form>
   </section>
 
-  <!-- Slide-out Shopping Cart -->
+  <!-- Cart Slide-Out Drawer -->
   <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
@@ -599,7 +600,7 @@
     </div>
   </aside>
 
-  <!-- Checkout Modal (Orders to Formspree) -->
+  <!-- Order Checkout Modal (Connected to Formspree) -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
@@ -614,9 +615,8 @@
         <div style="margin-top: 8px; font-weight: 700; color: var(--primary);" id="checkoutTotalSummary"></div>
       </div>
 
-      <!-- Paste your Formspree Order Endpoint below -->
-      <form action="https://formspree.io/f/YOUR_ORDER_FORMSPREE_ID" method="POST" id="orderForm">
-        <!-- Hidden summary data automatically sent to Formspree -->
+      <form action="https://formspree.io/f/xoedzlyd" method="POST" id="orderForm">
+        <input type="hidden" name="_subject" value="New Crochet Order Placed! - The Cozy Stitch" />
         <input type="hidden" name="Ordered_Items" id="hiddenOrderDetails" />
         <input type="hidden" name="Total_Bill" id="hiddenTotalAmount" />
 
@@ -651,11 +651,14 @@
 
   <script>
     /* ==========================================================
-       PRODUCT LIST (Photos referenced directly in repo root!)
-       Upload blanket.jpg, purple-purse.jpg, etc., directly next 
-       to index.html without creating any subfolder.
+       PRODUCT CATALOG
+       Configured for your exact 4 files in your-crochet-repo:
+       1. bouquet-blanket.jpg
+       2. purple-purse.jpg
+       3. panda-pouch.jpg
+       4. plant-holder.jpg
        ========================================================== */
-const products = [
+    const products = [
       {
         id: 1,
         name: "Floral Bouquet Crochet Blanket",
@@ -663,16 +666,16 @@ const products = [
         category: "decor",
         image: "bouquet-blanket.jpg",
         fallback: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80",
-        description: "Intricately crocheted multi-colored floral patches, ultra soft & warm."
+        description: "Cozy woolen blanket crocheted with blooming pastel flower motifs."
       },
       {
         id: 2,
-        name: "Lavender Macrame Crossbody Purse",
+        name: "Lavender Macrame Purse",
         price: 899,
         category: "bags",
         image: "purple-purse.jpg",
         fallback: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
-        description: "Handcrafted macrame & crochet bag with sturdy wooden handles and strap."
+        description: "Aesthetic lavender & wisteria toned macrame crossbody with wooden ring handles."
       },
       {
         id: 3,
@@ -681,7 +684,7 @@ const products = [
         category: "accessories",
         image: "panda-pouch.jpg",
         fallback: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80",
-        description: "Compact zipper pouch to protect wired earphones, AirPods, and keys."
+        description: "Protective mini zipper pouch for wired earphones, coins, or AirPods."
       },
       {
         id: 4,
@@ -690,13 +693,13 @@ const products = [
         category: "decor",
         image: "plant-holder.jpg",
         fallback: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?auto=format&fit=crop&w=600&q=80",
-        description: "Boho-chic yarn sling for indoor succulents and earthen pots."
+        description: "Handcrafted yarn sling crafted to suspend indoor succulents and earthen planters."
       }
     ];
 
     let cart = [];
 
-    // Render Product Catalog
+    // Render Product Cards
     function renderProducts(filter = "all") {
       const grid = document.getElementById("productGrid");
       grid.innerHTML = "";
@@ -723,7 +726,7 @@ const products = [
       });
     }
 
-    // Category Filter Buttons
+    // Filter Navigation
     function filterCatalog(category, btnElement) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btnElement.classList.add("active");
@@ -797,7 +800,7 @@ const products = [
       document.getElementById("cartOverlay").style.display = "none";
     }
 
-    // Modal & Formspree Preparation
+    // Modal & Form Submission Prep
     function openCheckoutModal() {
       if (cart.length === 0) {
         alert("Your cart is empty! Add an item before checking out.");
@@ -811,7 +814,6 @@ const products = [
       document.getElementById("checkoutItemsSummary").innerHTML = cart.map(i => `<div>• ${i.name} × ${i.qty} (₹${i.price * i.qty})</div>`).join("");
       document.getElementById("checkoutTotalSummary").textContent = `Total Payable: ₹${totalPrice}`;
 
-      // Insert summary into hidden Formspree input fields
       document.getElementById("hiddenOrderDetails").value = summaryText;
       document.getElementById("hiddenTotalAmount").value = `₹${totalPrice}`;
 
@@ -822,7 +824,7 @@ const products = [
       document.getElementById("checkoutModal").style.display = "none";
     }
 
-    // Initialize
+    // Initial render
     renderProducts();
   </script>
 </body>
