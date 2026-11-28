@@ -6,15 +6,15 @@
   <title>The Cozy Stitch | Handmade Crochet Boutique</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #8b5cf6;
       --primary-hover: #7c3aed;
       --primary-soft: #f5f3ff;
-      --accent: #f472b6;
+      --accent: #ec4899;
       --accent-soft: #fdf2f8;
-      --bg: #faf5ff;
+      --bg: #faf7ff;
       --surface: #ffffff;
       --text: #1f2937;
       --text-muted: #6b7280;
@@ -40,12 +40,11 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -60,7 +59,7 @@
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
@@ -88,11 +87,10 @@
     }
 
     .cart-btn {
-      position: relative;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid #ddd6fe;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 9999px;
       font-weight: 600;
       cursor: pointer;
@@ -114,10 +112,9 @@
       border-radius: 9999px;
     }
 
-    /* Hero Section */
     .hero {
       max-width: 1200px;
-      margin: 40px auto 20px;
+      margin: 30px auto 10px;
       padding: 40px 24px;
       text-align: center;
     }
@@ -125,7 +122,7 @@
     .hero-badge {
       display: inline-block;
       background: var(--accent-soft);
-      color: #db2777;
+      color: #be185d;
       padding: 6px 14px;
       border-radius: 9999px;
       font-size: 0.85rem;
@@ -134,20 +131,19 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
       color: #1e1b4b;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: -0.5px;
     }
 
     .hero p {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
-    /* Category Filter */
     .filters {
       max-width: 1200px;
       margin: 20px auto 30px;
@@ -161,7 +157,7 @@
     .filter-btn {
       background: white;
       border: 1px solid var(--border);
-      padding: 8px 18px;
+      padding: 8px 20px;
       border-radius: 9999px;
       font-size: 0.9rem;
       font-weight: 500;
@@ -176,7 +172,6 @@
       border-color: var(--primary);
     }
 
-    /* Product Grid */
     .catalog {
       max-width: 1200px;
       margin: 0 auto 60px;
@@ -229,7 +224,7 @@
     }
 
     .card-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #111827;
       margin-bottom: 6px;
@@ -237,7 +232,7 @@
 
     .card-desc {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 16px;
       flex-grow: 1;
     }
@@ -247,12 +242,12 @@
       justify-content: space-between;
       align-items: center;
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid #f3f4f6;
     }
 
     .price {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--primary);
     }
@@ -264,7 +259,7 @@
       padding: 9px 16px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -273,7 +268,6 @@
       background: var(--primary-hover);
     }
 
-    /* Cart Sidebar */
     .cart-drawer-overlay {
       position: fixed;
       inset: 0;
@@ -314,7 +308,7 @@
     .close-cart {
       background: none;
       border: none;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       cursor: pointer;
       color: var(--text-muted);
     }
@@ -408,7 +402,6 @@
       background: var(--primary-hover);
     }
 
-    /* Checkout & Feedback Modals / Sections */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -424,7 +417,7 @@
     .modal-card {
       background: white;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       border-radius: 20px;
       padding: 28px;
       max-height: 90vh;
@@ -439,14 +432,13 @@
       right: 20px;
       background: none;
       border: none;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       cursor: pointer;
       color: var(--text-muted);
     }
 
-    /* Forms */
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .form-group label {
@@ -485,11 +477,10 @@
       font-size: 0.9rem;
     }
 
-    /* Feedback Section */
     .feedback-section {
-      max-width: 800px;
+      max-width: 760px;
       margin: 60px auto;
-      padding: 40px 24px;
+      padding: 36px 24px;
       background: white;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -526,7 +517,7 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
+  <!-- Navigation -->
   <header>
     <div class="nav-container">
       <a href="#" class="logo">
@@ -545,12 +536,12 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <span class="hero-badge">✨ 100% Handcrafted With Love</span>
-    <h1>Adorable Woolen Creations & Custom Crochet</h1>
-    <p>From cozy floral blankets to aesthetic pouches and macrame purses. Every single stitch is handmade to order.</p>
+    <span class="hero-badge">✨ 100% Handcrafted Woolen Works</span>
+    <h1>Adorable Crochet & Handmade Fiber Art</h1>
+    <p>Hand-knitted with pure love and patience. Custom colors and orders delivered directly to your doorstep.</p>
   </section>
 
-  <!-- Category Filter Buttons -->
+  <!-- Catalog Category Filters -->
   <div class="filters" id="shop">
     <button class="filter-btn active" onclick="filterCatalog('all', this)">All Items</button>
     <button class="filter-btn" onclick="filterCatalog('bags', this)">Bags & Purses</button>
@@ -558,41 +549,40 @@
     <button class="filter-btn" onclick="filterCatalog('accessories', this)">Accessories</button>
   </div>
 
-  <!-- Product Catalog Grid -->
+  <!-- Product Catalog -->
   <main class="catalog" id="productGrid"></main>
 
-  <!-- Feedback Section -->
+  <!-- Feedback / Reviews Form -->
   <section class="feedback-section" id="feedback">
-    <h2>Share Your Love & Feedback</h2>
-    <p>Ordered something special? Tell us what you loved or request custom color palettes!</p>
+    <h2>Customer Reviews & Custom Requests</h2>
+    <p>Have thoughts on our crafts or want to request custom pastel palettes? Leave a note below!</p>
 
-    <!-- Formspree Feedback Form -->
-    <!-- REPLACE 'your_feedback_form_id' with your Formspree ID -->
-    <form action="https://formspree.io/f/your_feedback_form_id" method="POST">
+    <!-- Paste your Formspree Feedback Endpoint below -->
+    <form action="https://formspree.io/f/YOUR_FEEDBACK_FORMSPREE_ID" method="POST">
       <div class="form-group">
         <label for="fb-name">Your Name</label>
-        <input type="text" id="fb-name" name="name" placeholder="e.g. Aditi Sharma" required />
+        <input type="text" id="fb-name" name="Customer_Name" placeholder="e.g. Ananya Rao" required />
       </div>
 
       <div class="form-group">
         <label for="fb-rating">Rating</label>
-        <select id="fb-rating" name="rating">
-          <option value="5 Stars - Absolutely Loved It! ⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ 5 Stars - In love with it!</option>
+        <select id="fb-rating" name="Rating">
+          <option value="5 Stars - Absolutely in love! ⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ 5 Stars - In love with it!</option>
           <option value="4 Stars - Super Cute ⭐⭐⭐⭐">⭐⭐⭐⭐ 4 Stars - Super Cute</option>
-          <option value="3 Stars - Nice ⭐⭐⭐">⭐⭐⭐ 3 Stars - Nice</option>
+          <option value="3 Stars - Nice Work ⭐⭐⭐">⭐⭐⭐ 3 Stars - Nice</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label for="fb-message">Your Review or Custom Request</label>
-        <textarea id="fb-message" name="message" rows="4" placeholder="How did the stitches feel? Any custom colors you'd like to see?" required></textarea>
+        <label for="fb-message">Message / Custom Request</label>
+        <textarea id="fb-message" name="Review_or_Request" rows="4" placeholder="Tell us how you liked the finish or request custom color choices..." required></textarea>
       </div>
 
-      <button type="submit" class="checkout-btn">Send Feedback 💌</button>
+      <button type="submit" class="checkout-btn">Submit Review 💌</button>
     </form>
   </section>
 
-  <!-- Cart Slide-Over Drawer -->
+  <!-- Slide-out Shopping Cart -->
   <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
@@ -609,123 +599,122 @@
     </div>
   </aside>
 
-  <!-- Checkout Order Modal (Formspree) -->
+  <!-- Checkout Modal (Orders to Formspree) -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
       <h2 style="margin-bottom: 6px;">Complete Your Order</h2>
       <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-        Fill in your delivery details. Your order request will be sent directly to our email.
+        Provide your contact & address. We will confirm your order on WhatsApp!
       </p>
 
       <div class="order-summary-box">
-        <strong>Cart Summary:</strong>
+        <strong>Cart Items:</strong>
         <div id="checkoutItemsSummary" style="margin-top: 6px; color: #4b5563;"></div>
         <div style="margin-top: 8px; font-weight: 700; color: var(--primary);" id="checkoutTotalSummary"></div>
       </div>
 
-      <!-- Formspree Order Form -->
-      <!-- REPLACE 'your_order_form_id' with your Formspree ID -->
-      <form action="https://formspree.io/f/your_order_form_id" method="POST" id="orderForm">
-        <!-- Hidden inputs sent with the order -->
-        <input type="hidden" name="Order_Summary" id="hiddenOrderDetails" />
-        <input type="hidden" name="Total_Amount" id="hiddenTotalAmount" />
+      <!-- Paste your Formspree Order Endpoint below -->
+      <form action="https://formspree.io/f/YOUR_ORDER_FORMSPREE_ID" method="POST" id="orderForm">
+        <!-- Hidden summary data automatically sent to Formspree -->
+        <input type="hidden" name="Ordered_Items" id="hiddenOrderDetails" />
+        <input type="hidden" name="Total_Bill" id="hiddenTotalAmount" />
 
         <div class="form-group">
-          <label for="cust-name">Full Name *</label>
-          <input type="text" id="cust-name" name="Customer_Name" placeholder="e.g. Srushti N." required />
+          <label for="order-name">Full Name *</label>
+          <input type="text" id="order-name" name="Name" placeholder="Your Name" required />
         </div>
 
         <div class="form-group">
-          <label for="cust-phone">WhatsApp / Phone Number *</label>
-          <input type="tel" id="cust-phone" name="Phone_Number" placeholder="e.g. 9876543210" required />
+          <label for="order-phone">WhatsApp Phone Number *</label>
+          <input type="tel" id="order-phone" name="Phone" placeholder="10-digit mobile number" required />
         </div>
 
         <div class="form-group">
-          <label for="cust-address">Delivery Address (Hostel / Home) *</label>
-          <textarea id="cust-address" name="Shipping_Address" rows="3" placeholder="Room/Hostel no, Street, City, Pincode" required></textarea>
+          <label for="order-address">Shipping Address *</label>
+          <textarea id="order-address" name="Delivery_Address" rows="3" placeholder="Hostel Room / House No, Street, City & Pincode" required></textarea>
         </div>
 
         <div class="form-group">
-          <label for="cust-notes">Customization Notes (Optional)</label>
-          <input type="text" id="cust-notes" name="Custom_Color_Notes" placeholder="e.g., Lavender shade preferred, gift packaging" />
+          <label for="order-customization">Custom Color or Pattern Notes</label>
+          <input type="text" id="order-customization" name="Custom_Notes" placeholder="e.g., Lavender & cream combo, gift wrapping" />
         </div>
 
-        <button type="submit" class="checkout-btn">Confirm & Send Order 📦</button>
+        <button type="submit" class="checkout-btn">Confirm Order 📦</button>
       </form>
     </div>
   </div>
 
   <footer>
-    <p>© 2026 The Cozy Stitch • Handmade with yarn, love, and patience 🌸</p>
+    <p>© 2026 The Cozy Stitch • Handcrafted with love & warmth 🌸</p>
   </footer>
 
   <script>
-    /* =======================================================
-       1. PRODUCT CATALOG DATA
-       - Replace the 'image' path with your photo file name!
-       - Put your photos into an 'images' folder in GitHub repo.
-       ======================================================= */
+    /* ==========================================================
+       PRODUCT LIST (Photos referenced directly in repo root!)
+       Upload blanket.jpg, purple-purse.jpg, etc., directly next 
+       to index.html without creating any subfolder.
+       ========================================================== */
     const products = [
       {
         id: 1,
-        name: "Floral Bouquet Crochet Blanket",
+        name: "Floral Bouquet Blanket",
         price: 1899,
         category: "decor",
-        image: "images/bouquet-blanket.jpg", // <-- Put your photo here
+        image: "blanket.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80",
-        description: "Intricately crocheted multi-colored floral patches, ultra soft & warm."
+        description: "Cozy woolen blanket crocheted with blooming pastel flower motifs."
       },
       {
         id: 2,
-        name: "Lavender Macrame Crossbody Purse",
+        name: "Lavender Macrame Purse",
         price: 899,
         category: "bags",
-        image: "images/purple-purse.jpg", // <-- Put your photo here
+        image: "purple-purse.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
-        description: "Handcrafted macrame & crochet bag with sturdy wooden handles and strap."
+        description: "Aesthetic lavender & wisteria toned macrame crossbody with wooden ring handles."
       },
       {
         id: 3,
         name: "Panda Motif Earphone Pouch",
         price: 299,
         category: "accessories",
-        image: "images/panda-pouch.jpg", // <-- Put your photo here
+        image: "panda-pouch.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80",
-        description: "Compact zipper pouch to protect wired earphones, AirPods, and keys."
+        description: "Protective mini zipper pouch for wired earphones, coins, or AirPods."
       },
       {
         id: 4,
-        name: "Wall-Hanging Plant Pot Holder",
+        name: "Hanging Plant Pot Holder",
         price: 499,
         category: "decor",
-        image: "images/plant-holder.jpg", // <-- Put your photo here
+        image: "plant-holder.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?auto=format&fit=crop&w=600&q=80",
-        description: "Boho-chic yarn sling for indoor succulents and earthen pots."
+        description: "Handcrafted yarn sling crafted to suspend indoor succulents and earthen planters."
       },
       {
         id: 5,
         name: "Pastel Pink Crochet Tote Bag",
         price: 999,
         category: "bags",
-        image: "images/pink-bag.jpg", // <-- Put your photo here
+        image: "pink-bag.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
-        description: "Spacious everyday shoulder tote, lined with reinforced cotton weave."
+        description: "Chic and sturdy shoulder tote bag with reinforced handles for daily use."
       },
       {
         id: 6,
         name: "Floral Woolen Door Curtain",
         price: 1499,
         category: "decor",
-        image: "images/door-curtain.jpg", // <-- Put your photo here
+        image: "door-curtain.jpg", // Direct file name
         fallback: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80",
-        description: "Cascading colorful woolen flower garland strands for door arches."
+        description: "Multi-colored woolen floral hangings that bring warmth and cheer to any doorway."
       }
     ];
 
     let cart = [];
 
-    // Render Product Cards
+    // Render Product Catalog
     function renderProducts(filter = "all") {
       const grid = document.getElementById("productGrid");
       grid.innerHTML = "";
@@ -752,14 +741,14 @@
       });
     }
 
-    // Filter Buttons
+    // Category Filter Buttons
     function filterCatalog(category, btnElement) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btnElement.classList.add("active");
       renderProducts(category);
     }
 
-    // Cart Management
+    // Cart Actions
     function addToCart(productId) {
       const item = products.find(p => p.id === productId);
       const existing = cart.find(ci => ci.id === productId);
@@ -796,7 +785,7 @@
       totalEl.textContent = `₹${totalPrice}`;
 
       if (cart.length === 0) {
-        listEl.innerHTML = `<div class="empty-cart-msg">Your basket is empty 🌸<br>Add some handmade goodness!</div>`;
+        listEl.innerHTML = `<div class="empty-cart-msg">Your basket is empty 🌸<br>Pick some handmade items to get started!</div>`;
         return;
       }
 
@@ -816,7 +805,6 @@
       `).join("");
     }
 
-    // Drawer Toggles
     function openCart() {
       document.getElementById("cartDrawer").classList.add("open");
       document.getElementById("cartOverlay").style.display = "block";
@@ -827,7 +815,7 @@
       document.getElementById("cartOverlay").style.display = "none";
     }
 
-    // Order Checkout Modal
+    // Modal & Formspree Preparation
     function openCheckoutModal() {
       if (cart.length === 0) {
         alert("Your cart is empty! Add an item before checking out.");
@@ -835,13 +823,13 @@
       }
       closeCart();
 
-      const summaryText = cart.map(i => `${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("\n");
+      const summaryText = cart.map(i => `${i.name} (Qty: ${i.qty}) = ₹${i.price * i.qty}`).join("\n");
       const totalPrice = cart.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
 
       document.getElementById("checkoutItemsSummary").innerHTML = cart.map(i => `<div>• ${i.name} × ${i.qty} (₹${i.price * i.qty})</div>`).join("");
       document.getElementById("checkoutTotalSummary").textContent = `Total Payable: ₹${totalPrice}`;
 
-      // Populate Formspree hidden fields
+      // Insert summary into hidden Formspree input fields
       document.getElementById("hiddenOrderDetails").value = summaryText;
       document.getElementById("hiddenTotalAmount").value = `₹${totalPrice}`;
 
