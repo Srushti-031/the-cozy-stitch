@@ -552,7 +552,7 @@
   <!-- Product Catalog -->
   <main class="catalog" id="productGrid"></main>
 
-  <!-- Customer Feedback Section (Connected to Formspree) -->
+  <!-- Customer Feedback Section (Connected directly to Formspree xoedzlyd) -->
   <section class="feedback-section" id="feedback">
     <h2>Customer Reviews & Custom Requests</h2>
     <p>Have thoughts on our crafts or want to request custom pastel palettes? Leave a note below!</p>
@@ -583,7 +583,7 @@
     </form>
   </section>
 
-  <!-- Cart Slide-Out Drawer -->
+  <!-- Slide-out Shopping Cart -->
   <div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
@@ -600,7 +600,7 @@
     </div>
   </aside>
 
-  <!-- Order Checkout Modal (Connected to Formspree) -->
+  <!-- Order Checkout Modal (Connected directly to Formspree xoedzlyd) -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
@@ -652,7 +652,7 @@
   <script>
     /* ==========================================================
        PRODUCT CATALOG
-       Configured for your exact 4 files in your-crochet-repo:
+       Reads directly from your repo root:
        1. bouquet-blanket.jpg
        2. purple-purse.jpg
        3. panda-pouch.jpg
@@ -814,6 +814,7 @@
       document.getElementById("checkoutItemsSummary").innerHTML = cart.map(i => `<div>• ${i.name} × ${i.qty} (₹${i.price * i.qty})</div>`).join("");
       document.getElementById("checkoutTotalSummary").textContent = `Total Payable: ₹${totalPrice}`;
 
+      // Insert summary into hidden Formspree input fields
       document.getElementById("hiddenOrderDetails").value = summaryText;
       document.getElementById("hiddenTotalAmount").value = `₹${totalPrice}`;
 
